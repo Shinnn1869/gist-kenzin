@@ -1,0 +1,644 @@
+/* ==========================================
+   GLOBAL
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+img{
+    max-width:100%;
+    height:auto;
+    display:block;
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:12px 35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,.20);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo-container{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-container img{
+    width:50px;
+    height:50px;
+    object-fit:contain;
+}
+
+.logo-container span{
+    color:white;
+    font-size:2rem;
+    font-weight:700;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-size:1rem;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#F9A11B;
+}
+
+/* ==========================================
+   REUSABLE COMPONENTS
+========================================== */
+
+.section-label{
+    color:#F9A11B;
+    font-size:.9rem;
+    font-weight:700;
+    letter-spacing:4px;
+}
+
+.title-line{
+    width:140px;
+    height:5px;
+    background:#F9A11B;
+    border-radius:50px;
+    margin:25px 0;
+}
+
+/* ==========================================
+   HOME PAGE
+========================================== */
+
+.hero{
+    width:100%;
+    min-height:100vh;
+
+    background-image:
+    linear-gradient(
+        rgba(0,80,40,.50),
+        rgba(0,80,40,.50)
+    ),
+    url("images/GIST Background img.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    padding:20px;
+}
+
+.content{
+    width:90%;
+    max-width:850px;
+
+    padding:40px;
+
+    border:2px solid rgba(255,255,255,.5);
+    border-radius:25px;
+
+    backdrop-filter:blur(4px);
+}
+
+.content h1{
+    color:white;
+    font-size:clamp(2rem,5vw,4.5rem);
+    margin-bottom:20px;
+}
+
+.tagline{
+    display:inline-block;
+    color:white;
+    font-size:clamp(1rem,2vw,1.4rem);
+    font-weight:600;
+    letter-spacing:2px;
+    position:relative;
+    padding-bottom:15px;
+}
+
+.tagline::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%);
+    width:140px;
+    height:4px;
+    background:white;
+    border-radius:50px;
+}
+
+/* ==========================================
+   HOME CONTENT SECTIONS
+========================================== */
+
+.welcome-section{
+    padding:120px 8%;
+    background:#fff;
+    border-top:6px solid #F9A11B;
+}
+
+.welcome-container{
+    max-width:1400px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:80px;
+    align-items:center;
+}
+
+.welcome-image img{
+    border-radius:25px;
+    border:4px solid #F9A11B;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.welcome-text{
+    max-width:650px;
+}
+
+.welcome-text h2{
+    color:#006633;
+    font-size:clamp(2rem,4vw,4rem);
+    margin:15px 0;
+}
+
+.welcome-text p{
+    color:#555;
+    font-size:1.1rem;
+    line-height:2;
+}
+
+/* ==========================================
+   HIGHLIGHT SECTION
+========================================== */
+
+.highlight-section{
+    max-width:1400px;
+    margin:auto;
+
+    padding:120px 8%;
+
+    background:#f8f9fa;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:80px;
+    align-items:center;
+}
+
+.highlight-image img{
+    border-radius:25px;
+    border:4px solid #F9A11B;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.highlight-text{
+    max-width:650px;
+}
+
+.highlight-text h2{
+    color:#006633;
+    font-size:clamp(2rem,4vw,3.5rem);
+    margin:15px 0;
+}
+
+.highlight-text p{
+    color:#555;
+    line-height:2;
+    margin-bottom:15px;
+}
+
+/* ==========================================
+   ABOUT PAGE
+========================================== */
+
+.about-hero{
+    padding:120px 8% 80px;
+    text-align:center;
+    background:#f8f9fa;
+}
+
+.about-hero h1{
+    color:#006633;
+    font-size:clamp(2.5rem,5vw,4rem);
+    margin-bottom:40px;
+}
+
+.about-hero img{
+    width:180px;
+    margin:0 auto 30px;
+}
+
+.about-hero h2{
+    color:#006633;
+    font-size:clamp(1.5rem,3vw,2.5rem);
+    margin-bottom:30px;
+}
+
+.about-hero p{
+    max-width:1000px;
+    margin:auto;
+    color:#555;
+    font-size:1.1rem;
+    line-height:2;
+}
+
+/* ==========================================
+   PARTNERS
+========================================== */
+
+.partner-section{
+    padding:30px 8% 80px;
+    background:#f8f9fa;
+}
+
+.partner-box{
+    max-width:1200px;
+    margin:auto;
+
+    border:1px solid #ddd;
+    padding:40px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:80px;
+
+    border-radius:15px;
+    background:white;
+}
+
+.partner-box img{
+    height:90px;
+}
+
+/* ==========================================
+   HISTORY
+========================================== */
+
+.history-section{
+    padding:100px 8%;
+    background:white;
+}
+
+.history-section h2{
+    text-align:center;
+    color:#006633;
+    font-size:clamp(2rem,4vw,3.5rem);
+    margin-bottom:50px;
+}
+
+.history-section p{
+    max-width:1100px;
+    margin:auto;
+    color:#555;
+    line-height:2;
+    font-size:1.1rem;
+}
+
+/* ==========================================
+   MISSION & VISION
+========================================== */
+
+.mission-vision{
+    max-width:1400px;
+    margin:auto;
+
+    padding:100px 8%;
+    background:#f8f9fa;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:60px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.card img{
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.card h2{
+    color:#006633;
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.card p{
+    color:#555;
+    line-height:1.8;
+}
+
+/* ==========================================
+   QUALITY POLICY
+========================================== */
+
+.quality-section{
+    max-width:1400px;
+    margin:auto;
+
+    padding:120px 8%;
+
+    background:white;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:80px;
+    align-items:center;
+}
+
+.quality-image img{
+    border-radius:25px;
+    border:4px solid #F9A11B;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.quality-text{
+    max-width:650px;
+}
+
+.quality-text h2{
+    color:#006633;
+    font-size:clamp(2rem,4vw,3.5rem);
+    margin-bottom:30px;
+}
+
+.quality-text p{
+    color:#555;
+    line-height:2;
+    margin-bottom:30px;
+}
+
+.quality-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.quality-item{
+    padding:15px;
+    border-left:4px solid #F9A11B;
+    background:#f8f9fa;
+    border-radius:10px;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer{
+    background:#006633;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+.footer-content{
+    max-width:800px;
+    margin:auto;
+}
+
+.footer-content img{
+    width:80px;
+    margin-bottom:15px;
+}
+
+.footer-content h3{
+    margin-bottom:15px;
+}
+
+.footer-content p{
+    margin-bottom:10px;
+}
+
+footer hr{
+    margin:30px auto;
+    width:70%;
+    border:none;
+    border-top:1px solid rgba(255,255,255,.3);
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+        padding:15px;
+    }
+
+    .logo-container img{
+        width:40px;
+        height:40px;
+    }
+
+    .logo-container span{
+        font-size:1.3rem;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
+    }
+
+    .nav-links a{
+        font-size:.85rem;
+    }
+
+    .content{
+        padding:25px;
+    }
+
+    .welcome-text,
+    .highlight-text,
+    .quality-text{
+        text-align:center;
+        max-width:100%;
+    }
+
+    .title-line{
+        margin:20px auto;
+    }
+
+    .partner-box{
+        flex-direction:column;
+        gap:30px;
+    }
+
+    .quality-list{
+        grid-template-columns:1fr;
+    }
+
+    .about-hero img{
+        width:140px;
+    }
+}
+
+/* ==========================================
+   WHY GIST PAGE
+========================================== */
+
+.why-gist-grid{
+    max-width:1400px;
+    margin:auto;
+
+    padding:100px 8%;
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+
+    gap:40px;
+}
+
+.why-card{
+    background:#ffffff;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s ease;
+}
+
+.why-card:hover{
+    transform:translateY(-5px);
+}
+
+.why-card h2{
+    color:#006633;
+
+    font-size:clamp(1.8rem,3vw,3rem);
+
+    margin-bottom:20px;
+}
+
+.why-card p{
+    color:#555;
+
+    font-size:1.05rem;
+
+    line-height:2;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px){
+
+    .why-gist-grid{
+        grid-template-columns:1fr;
+        padding:70px 6%;
+    }
+
+    .why-card{
+        padding:30px;
+    }
+}
+/* ==============================
+   SCROLL ANIMATION
+============================== */
+
+.welcome-section,
+.highlight-section,
+.quality-section,
+.history-section,
+.why-gist-grid{
+
+    opacity:0;
+
+    transform:translateY(50px);
+
+    transition:all .8s ease;
+}
+
+.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* ==============================
+   BACK TO TOP BUTTON
+============================== */
+
+#topBtn{
+
+    position:fixed;
+
+    bottom:20px;
+
+    right:20px;
+
+    width:50px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#F9A11B;
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    display:none;
+
+    z-index:999;
+}
